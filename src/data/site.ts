@@ -20,7 +20,7 @@ export const site = {
   name: "Swarm Digital",
   tagline: "SEO, web, and AI services.",
   description:
-    "A simple headless-ready Astro backbone for a marketing site. Swap the data layer, keep the structure.",
+    "A static-first Astro foundation for an agency marketing site, with one content adapter to connect a CMS later.",
   url: "https://example.com",
   cta: {
     label: "Book a consultation",
@@ -28,7 +28,7 @@ export const site = {
   },
   nav: [
     { label: "Services", href: "/#services" },
-    { label: "Work", href: "/#work" },
+    { label: "Architecture", href: "/#architecture" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/contact" }
   ] satisfies NavItem[],

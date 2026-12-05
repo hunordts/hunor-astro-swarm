@@ -15,11 +15,10 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>{siteName}</span>
+        <a class="brand" href="/" aria-label={`${siteName} home`}>
+          <span>{siteName}</span><span class="brand-dot" aria-hidden="true">.</span>
         </a>
-        <p>{tagline} A small Astro backbone, ready for headless content.</p>
+        <p>{tagline}</p>
       </div>
 
       <nav aria-label="Footer">
@@ -32,7 +31,8 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-meta">
-      <p>© {year} {siteName}. Built with Astro. Content is local for now — swap the data layer when ready.</p>
+      <p>© {year} {siteName}</p>
+      <p>Built with Astro</p>
     </div>
   </div>
 </footer>

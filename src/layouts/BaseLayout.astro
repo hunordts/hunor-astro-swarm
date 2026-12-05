@@ -34,7 +34,7 @@ const imageUrl = new URL(image, Astro.site ?? site.url);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#ffffff" />
     {noIndex && <meta name="robots" content="noindex,nofollow" />}
 
     <meta property="og:type" content="website" />
@@ -58,26 +58,3 @@ const imageUrl = new URL(image, Astro.site ?? site.url);
     <Footer siteName={site.name} tagline={site.tagline} nav={site.nav} />
   </body>
 </html>
-
-<style is:global>
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: auto;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  .skip-link:focus {
-    position: fixed;
-    left: 1rem;
-    top: 1rem;
-    width: auto;
-    height: auto;
-    padding: 0.75rem 1rem;
-    background: #fff;
-    border: 2px solid #d9772b;
-    border-radius: 8px;
-    z-index: 100;
-  }
-</style>

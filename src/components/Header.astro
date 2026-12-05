@@ -14,15 +14,14 @@ const pathname = Astro.url.pathname;
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/" aria-label={`${siteName} home`}>
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>{siteName}</span>
+      <span>{siteName}</span><span class="brand-dot" aria-hidden="true">.</span>
     </a>
 
-    <nav aria-label="Primary">
+    <nav class="desktop-nav" aria-label="Primary">
       <ul class="nav-links">
         {nav.map((item) => (
           <li>
-            <a href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+            <a href={item.href} aria-current={pathname === "/contact" && item.href === "/contact" ? "page" : undefined}>
               {item.label}
             </a>
           </li>
@@ -30,6 +29,58 @@ const pathname = Astro.url.pathname;
       </ul>
     </nav>
 
-    <a class="button button-primary nav-cta" href={cta.href}>{cta.label}</a>
+    <a class="button button-primary nav-cta" href={cta.href}>{cta.label}<span aria-hidden="true">↗</span></a>
+
+    <div class="mobile-menu">
+      <button class="mobile-menu-trigger" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation">
+        <span class="menu-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <div class="mobile-menu-panel" id="mobile-navigation" hidden>
+        <nav aria-label="Mobile">
+          <ul class="nav-links">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={pathname === "/contact" && item.href === "/contact" ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="button button-primary" href={cta.href}>{cta.label}<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </div>
 </header>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".mobile-menu").forEach((menu) => {
+    const button = menu.querySelector<HTMLButtonElement>(".mobile-menu-trigger");
+    const panel = menu.querySelector<HTMLElement>(".mobile-menu-panel");
+    if (!button || !panel) return;
+
+    const closeMenu = () => {
+      panel.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Open navigation");
+      const label = button.querySelector(".menu-label");
+      if (label) label.textContent = "Menu";
+    };
+
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      const label = button.querySelector(".menu-label");
+      if (label) label.textContent = open ? "Close" : "Menu";
+    });
+
+    panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", closeMenu);
+  });
+</script>

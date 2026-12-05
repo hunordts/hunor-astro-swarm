@@ -9,17 +9,23 @@ const site = await getSite();
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Contact</p>
-      <h1>Let’s talk.</h1>
-      <p>
-        This is a simple, static-friendly contact page. Hook the form up to your form provider,
-        API endpoint, or CMS workflow when you’re ready.
-      </p>
+      <h1>Let’s talk about the project.</h1>
+      <p>Share a little about what you’re building or where you need a hand.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container contact-grid">
-      <div class="card">
+      <div class="contact-intro">
+        <p class="eyebrow">A simple first step</p>
+        <h2>Tell us what you’re trying to solve.</h2>
+        <p>
+          Use the form for a project note or a question. It is a static template form and needs a real
+          endpoint before submissions can be delivered.
+        </p>
+      </div>
+
+      <div class="contact-form-wrap">
         <form name="contact" method="post" action="#" aria-label="Contact form">
           <div class="field">
             <label for="name">Name</label>
@@ -33,26 +39,12 @@ const site = await getSite();
             <label for="message">Message</label>
             <textarea id="message" name="message" required></textarea>
           </div>
-          <button class="button button-primary" type="submit">Send message</button>
+          <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
           <p class="form-note">
-            Backbone only: the form has no backend wired up. Replace <code>action</code> with your
-            endpoint (Formspree, Netlify Forms, custom API, etc.).
+            Demo form only: connect a form provider, API endpoint, or CMS workflow before publishing.
           </p>
         </form>
       </div>
-
-      <aside class="card">
-        <p class="eyebrow">Details</p>
-        <h2 style="font-size:1.4rem; margin-bottom:0.75rem;">{site.name}</h2>
-        <p class="muted" style="margin-bottom:1rem;">
-          NYC &amp; Tampa. Use this block for real contact details, office locations, or a booking
-          link from your CMS.
-        </p>
-        <p class="muted">
-          <strong style="color:var(--ink);">Email:</strong> hello@example.com<br />
-          <strong style="color:var(--ink);">Phone:</strong> +1 (555) 000-0000
-        </p>
-      </aside>
     </div>
   </section>
 </BaseLayout>
