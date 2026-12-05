@@ -1216,3 +1216,43 @@ ul {
   color: #fff;
   background: var(--accent);
 }
+
+
+/* Contact form: accessible, server or client submit */
+.form-status {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.form-status[data-state="error"] {
+  color: #a32616;
+}
+
+.form-status[data-state="success"] {
+  color: #1c5b3d;
+}
+
+.form-status[hidden] {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .form-status[data-state="error"] {
+    color: #ffb4ab;
+  }
+
+  .form-status[data-state="success"] {
+    color: #8ce9b0;
+  }
+}
+
+/* Contact section that takes its own background */
+.contact-section {
+  padding: var(--section-space) 0;
+  background: var(--surface);
+}
+
+.contact-section .contact-grid {
+  align-items: start;
+}
