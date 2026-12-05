@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getSite } from "@/lib/content";
 
 const site = await getSite();
+const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? "";
 ---
 
 <BaseLayout title="Contact" description={`Get in touch with ${site.name}.`}>
@@ -20,13 +21,22 @@ const site = await getSite();
         <p class="eyebrow">A simple first step</p>
         <h2>Tell us what you’re trying to solve.</h2>
         <p>
-          Use the form for a project note or a question. It is a static template form and needs a real
-          endpoint before submissions can be delivered.
+          Send a project note or a question. We read every message and reply from the address below.
+        </p>
+        <p class="contact-alt">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </div>
 
       <div class="contact-form-wrap">
-        <form name="contact" method="post" action="#" aria-label="Contact form">
+        <form
+          name="contact"
+          id="contact-form"
+          method="post"
+          action={formAction || undefined}
+          aria-label="Contact form"
+          data-contact-form={formAction ? "" : "demo"}
+        >
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required />
@@ -41,10 +51,65 @@ const site = await getSite();
           </div>
           <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
           <p class="form-note">
-            Demo form only: connect a form provider, API endpoint, or CMS workflow before publishing.
+            {formAction
+              ? "We’ll use your details only to reply to this message."
+              : "Demo form only: set PUBLIC_CONTACT_FORM_ENDPOINT to a form service (Formspree, Netlify Forms, your API) to receive submissions."}
           </p>
         </form>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const forms = document.querySelectorAll("form[data-contact-form]");
+  forms.forEach((formEl) => {
+    if (!(formEl instanceof HTMLFormElement)) return;
+
+    const status = document.createElement("p");
+    status.className = "form-status";
+    status.hidden = true;
+    formEl.appendChild(status);
+
+    const button = formEl.querySelector("button[type='submit']");
+    const submitButton = button instanceof HTMLButtonElement ? button : null;
+    const original = submitButton ? submitButton.innerHTML : "";
+
+    formEl.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!formEl.checkValidity()) {
+        formEl.reportValidity();
+        return;
+      }
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending…";
+      }
+
+      status.hidden = false;
+      status.dataset.state = "";
+      status.textContent = "Sending…";
+
+      try {
+        const response = await fetch(formEl.getAttribute("action") ?? "", {
+          method: "POST",
+          body: new FormData(formEl),
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        formEl.reset();
+        status.dataset.state = "success";
+        status.textContent = "Thanks — your message was sent. We’ll reply shortly.";
+      } catch (err) {
+        status.dataset.state = "error";
+        status.textContent = "Sorry, the message didn’t send. Please try again.";
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = original;
+        }
+      }
+    });
+  });
+</script>

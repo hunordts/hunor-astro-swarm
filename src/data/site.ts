@@ -22,6 +22,7 @@ export const site = {
   description:
     "A static-first Astro foundation for an agency marketing site, with one content adapter to connect a CMS later.",
   url: "https://example.com",
+  email: "hello@example.com",
   cta: {
     label: "Book a consultation",
     href: "/contact"
