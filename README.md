@@ -35,7 +35,27 @@ This repo is meant to be a clean starting point ("template 101"):
 
 ## Local setup
 
-### Prerequisites
+### Option A: Docker (recommended for consistent local testing)
+
+Prerequisites:
+- Docker Engine / Docker Desktop with Docker Compose
+
+Run:
+
+```bash
+docker compose up --build
+```
+
+Then open `http://localhost:4321`.
+
+Notes:
+- The compose setup mounts the project into the container for live editing.
+- Container `node_modules` are kept inside Docker (avoids Windows/macOS/Linux host conflicts).
+- Stop with `Ctrl+C`, or run `docker compose down`.
+
+### Option B: Node.js (direct)
+
+Prerequisites:
 
 - **Node.js >= 18.17.1** (Astro 4 requirement). Recommended: Node 18.20+ / 20+.
 - npm (comes with Node)
@@ -48,28 +68,23 @@ nvm use
 
 (`.nvmrc` is included.)
 
-### Install
+Install and run:
 
 ```bash
 npm install
-```
-
-### Run locally
-
-```bash
 npm run dev
 ```
 
 Astro dev server will print the local URL (typically `http://localhost:4321`).
 
-### Build / preview
+Build / preview:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-### Type/content checks (optional)
+Type/content checks (optional):
 
 ```bash
 npm run check
