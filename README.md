@@ -51,6 +51,7 @@ Then open `http://localhost:4321`.
 Notes:
 - The compose setup mounts the project into the container for live editing.
 - Container `node_modules` are kept inside Docker (avoids Windows/macOS/Linux host conflicts).
+- The Astro dev toolbar ("toolbox") is available in dev mode (`astro dev`) for inspecting the app and running built-in audits. It is not included in production builds.
 - Stop with `Ctrl+C`, or run `docker compose down`.
 
 ### Option B: Node.js (direct)
