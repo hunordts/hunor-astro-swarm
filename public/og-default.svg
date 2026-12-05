@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Swarm Digital Astro template">
+  <defs>
+    <style>
+      .bg { fill: #fbf7f1; }
+      .ink { fill: #1f2a24; font-family: Georgia, 'Times New Roman', serif; }
+      .muted { fill: #5d6761; font-family: Arial, Helvetica, sans-serif; }
+      .accent { fill: #d9772b; }
+      .line { stroke: #d9d1c6; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="630"/>
+  <rect class="accent" x="72" y="72" width="18" height="18" rx="4"/>
+  <rect x="96" y="72" width="18" height="18" rx="4" fill="#f0c28f"/>
+  <text class="ink" x="72" y="260" font-size="84" font-weight="700">Swarm Digital</text>
+  <text class="ink" x="72" y="340" font-size="52">Astro backbone template</text>
+  <text class="muted" x="72" y="410" font-size="30">Simple. Headless-ready. Easy to extend.</text>
+  <line class="line" x1="72" y1="500" x2="1128" y2="500"/>
+  <text class="muted" x="72" y="545" font-size="24">hunor-astro-swarm</text>
+</svg>

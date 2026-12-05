@@ -1,0 +1,38 @@
+---
+import type { NavItem } from "@/data/site";
+
+interface Props {
+  siteName: string;
+  tagline: string;
+  nav: NavItem[];
+}
+
+const { siteName, tagline, nav } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>{siteName}</span>
+        </a>
+        <p>{tagline} A small Astro backbone, ready for headless content.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          {nav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-meta">
+      <p>© {year} {siteName}. Built with Astro. Content is local for now — swap the data layer when ready.</p>
+    </div>
+  </div>
+</footer>

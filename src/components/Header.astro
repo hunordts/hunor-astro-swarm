@@ -1,0 +1,35 @@
+---
+import type { NavItem } from "@/data/site";
+
+interface Props {
+  siteName: string;
+  nav: NavItem[];
+  cta: { label: string; href: string };
+}
+
+const { siteName, nav, cta } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/" aria-label={`${siteName} home`}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>{siteName}</span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="button button-primary nav-cta" href={cta.href}>{cta.label}</a>
+  </div>
+</header>

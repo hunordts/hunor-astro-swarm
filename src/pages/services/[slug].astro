@@ -1,0 +1,44 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getServices, getSite } from "@/lib/content";
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service }
+  }));
+}
+
+const { service } = Astro.props;
+const site = await getSite();
+---
+
+<BaseLayout title={service.title} description={service.description}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{service.eyebrow}</p>
+      <h1>{service.title}</h1>
+      <p>{service.description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-narrow prose">
+      <p class="eyebrow">What this includes</p>
+      <h2>A simple service page, ready for real content.</h2>
+      <p>
+        This page is generated from local data in <code>src/data/site.ts</code> via the content
+        adapter. In a headless setup, the same template can render CMS entries by slug.
+      </p>
+      <ul>
+        {service.bullets.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+
+      <p style="margin-top:2rem;">
+        <a class="button button-primary" href={site.cta.href}>{site.cta.label}</a>
+        <a class="text-link" href="/" style="margin-left:1rem;">← Back home</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

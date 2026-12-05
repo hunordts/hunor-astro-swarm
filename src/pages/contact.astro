@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getSite } from "@/lib/content";
+
+const site = await getSite();
+---
+
+<BaseLayout title="Contact" description={`Get in touch with ${site.name}.`}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Let’s talk.</h1>
+      <p>
+        This is a simple, static-friendly contact page. Hook the form up to your form provider,
+        API endpoint, or CMS workflow when you’re ready.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="card">
+        <form name="contact" method="post" action="#" aria-label="Contact form">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="button button-primary" type="submit">Send message</button>
+          <p class="form-note">
+            Backbone only: the form has no backend wired up. Replace <code>action</code> with your
+            endpoint (Formspree, Netlify Forms, custom API, etc.).
+          </p>
+        </form>
+      </div>
+
+      <aside class="card">
+        <p class="eyebrow">Details</p>
+        <h2 style="font-size:1.4rem; margin-bottom:0.75rem;">{site.name}</h2>
+        <p class="muted" style="margin-bottom:1rem;">
+          NYC &amp; Tampa. Use this block for real contact details, office locations, or a booking
+          link from your CMS.
+        </p>
+        <p class="muted">
+          <strong style="color:var(--ink);">Email:</strong> hello@example.com<br />
+          <strong style="color:var(--ink);">Phone:</strong> +1 (555) 000-0000
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
